@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: pdf-stamper
+
+  servlet:
+    multipart:
+      # Enforced by Tomcat while parsing the body; exceeding either limit yields HTTP 413.
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+  tomcat:
+    # Tomcat keeps discarding a rejected upload so the response can still be written;
+    # the 2MB default would drop the connection instead of returning the 413.
+    max-swallow-size: -1
